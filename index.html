@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raj Dwivedi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="contour-field" aria-hidden="true">
+  <svg viewBox="0 0 1000 1000" class="drift">
+    <path d="M -50,200 C 150,150 250,280 400,220 C 550,160 650,280 800,240 C 900,215 950,260 1050,230"/>
+    <path d="M -50,260 C 150,210 250,340 400,280 C 550,220 650,340 800,300 C 900,275 950,320 1050,290"/>
+    <path d="M -50,320 C 150,270 250,400 400,340 C 550,280 650,400 800,360 C 900,335 950,380 1050,350"/>
+    <path d="M -50,600 C 150,560 300,660 450,610 C 600,560 700,660 850,620 C 950,595 980,630 1050,610"/>
+    <path d="M -50,660 C 150,620 300,720 450,670 C 600,620 700,720 850,680 C 950,655 980,690 1050,670"/>
+    <path d="M -50,720 C 150,680 300,780 450,730 C 600,680 700,780 850,740 C 950,715 980,750 1050,730"/>
+    <path d="M -50,780 C 150,740 300,840 450,790 C 600,740 700,840 850,800 C 950,775 980,810 1050,790"/>
+    <path d="M -100,40 C 100,-10 300,90 500,30 C 700,-30 850,70 1100,20"/>
+    <path d="M -100,900 C 100,850 300,950 500,890 C 700,830 850,930 1100,880"/>
+  </svg>
+</div>
+
+<div class="scene" aria-hidden="true">
+
+  <div class="sky-layer" id="skyLayer">
+    <div class="sky-gradient"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+    <div class="sun"></div>
+    <div class="sky-scrim"></div>
+    <div class="sky-content-scrim"></div>
+  </div>
+
+  <div class="airport" id="airport">
+    <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- hangar -->
+      <rect x="0" y="140" width="86" height="52" fill="#141f36"/>
+      <path d="M0,140 L43,110 L86,140 Z" fill="#1a2740"/>
+      <rect x="10" y="158" width="18" height="34" fill="#0a1120"/>
+      <rect x="34" y="158" width="18" height="34" fill="#0a1120"/>
+      <rect x="58" y="158" width="18" height="34" fill="#0a1120"/>
+      <!-- tower shaft -->
+      <rect x="118" y="70" width="20" height="122" fill="#16233c"/>
+      <rect x="118" y="70" width="8" height="122" fill="#0f1a2e"/>
+      <!-- tower cab -->
+      <path d="M100,42 L156,42 L166,72 L90,72 Z" fill="#1c2c4a"/>
+      <path d="M100,42 L156,42 L152,50 L104,50 Z" fill="#33507e" opacity="0.7"/>
+      <rect x="104" y="52" width="48" height="14" fill="#5b9bd9" opacity="0.55"/>
+      <!-- radar -->
+      <g class="radar">
+        <rect x="126" y="20" width="4" height="20" fill="#333"/>
+        <ellipse cx="128" cy="18" rx="14" ry="4" fill="none" stroke="#93a0ba" stroke-width="2"/>
+      </g>
+      <!-- beacon -->
+      <circle class="beacon" cx="128" cy="10" r="4" fill="#e2574c"/>
+      <!-- ground line -->
+      <rect x="-10" y="192" width="230" height="8" fill="#0a1120"/>
+    </svg>
+  </div>
+
+  <div class="pilots" id="pilots">
+    <div class="pilot p1"><span class="p-head"></span><span class="p-body"></span></div>
+    <div class="pilot p2"><span class="p-head"></span><span class="p-body"></span></div>
+  </div>
+  <div class="startup-smoke" id="startupSmoke"></div>
+
+  <div class="runway-wrap" id="runwayWrap">
+    <div class="runway"></div>
+  </div>
+
+  <div class="jet-wrap" id="jetWrap">
+    <div class="jet-shadow" id="jetShadow"></div>
+    <div class="flame flame-a" id="flameA"></div>
+    <div class="flame flame-b" id="flameB"></div>
+    <div class="jet">
+      <svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#cfe0ea"/>
+            <stop offset="45%" stop-color="#a7c0d1"/>
+            <stop offset="100%" stop-color="#7a94a8"/>
+          </linearGradient>
+          <linearGradient id="canopyGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#8fb9cc"/>
+            <stop offset="55%" stop-color="#2c4a5c"/>
+            <stop offset="100%" stop-color="#15242e"/>
+          </linearGradient>
+          <linearGradient id="finGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#9fb7c7"/>
+            <stop offset="100%" stop-color="#5c7386"/>
+          </linearGradient>
+        </defs>
+
+        <!-- twin tail fins -->
+        <path fill="url(#finGrad)" d="M46,70 L16,14 L30,72 Z"/>
+        <path fill="#3d4e5c" d="M46,70 L34,32 L30,72 Z"/>
+        <path fill="url(#finGrad)" opacity="0.95" d="M62,68 L38,22 L48,70 Z"/>
+        <path fill="#3d4e5c" d="M62,68 L44,36 L48,70 Z"/>
+        <!-- tail roundel + tricolour -->
+        <g transform="translate(26,32)">
+          <rect x="-6" y="0" width="12" height="16" fill="#fff"/>
+          <rect x="-6" y="0" width="12" height="5.2" fill="#e07a2e"/>
+          <rect x="-6" y="10.8" width="12" height="5.2" fill="#2f8f5b"/>
+        </g>
+        <circle cx="41" cy="46" r="6" fill="#e07a2e"/>
+        <circle cx="41" cy="46" r="4" fill="#f4f4f4"/>
+        <circle cx="41" cy="46" r="2" fill="#2f4d7a"/>
+
+        <!-- lower wing + underwing store -->
+        <path fill="#7f97a8" d="M148,80 L204,116 L224,110 L172,74 Z"/>
+        <rect x="176" y="86" width="30" height="6" rx="3" fill="#e8ecef" transform="rotate(24 176 86)"/>
+        <rect x="176" y="86" width="7" height="6" rx="2" fill="#c0392b" transform="rotate(24 176 86)"/>
+
+        <!-- fuselage -->
+        <path fill="url(#bodyGrad)" d="M40,50 C90,38 160,34 220,37 C252,39 270,44 282,52 C270,44 252,42 224,44 C170,48 100,50 55,58 C48,60 44,58 40,50 Z"/>
+        <path fill="url(#bodyGrad)" d="M40,50 C90,38 160,34 220,37 C260,40 282,50 296,64 C282,78 260,88 220,91 C160,94 90,90 40,78 C34,70 34,58 40,50 Z"/>
+        <!-- camo patches -->
+        <path fill="#8fa7b8" opacity="0.8" d="M70,42 C100,38 140,37 165,40 C150,46 110,48 78,50 Z"/>
+        <path fill="#8fa7b8" opacity="0.7" d="M120,80 C150,86 190,88 215,85 C195,90 155,92 128,88 Z"/>
+        <path fill="#5c7386" opacity="0.55" d="M180,44 C205,42 230,45 248,52 C226,53 200,52 180,50 Z"/>
+        <!-- underside shading -->
+        <path fill="#4c5e6d" opacity="0.5" d="M42,66 C90,84 160,90 220,88 C260,86 282,76 294,64 C282,80 258,90 218,94 C158,97 88,92 40,80 Z"/>
+        <!-- LERX -->
+        <path fill="#9db2c1" opacity="0.9" d="M170,42 L226,33 L233,39 L178,50 Z"/>
+        <!-- upper wing -->
+        <path fill="#b6c9d6" d="M148,50 L204,14 L224,20 L172,56 Z"/>
+        <rect x="176" y="26" width="30" height="6" rx="3" fill="#e8ecef" transform="rotate(-24 176 26)"/>
+        <rect x="176" y="26" width="7" height="6" rx="2" fill="#c0392b" transform="rotate(-24 176 26)"/>
+        <!-- wingtip rails -->
+        <rect x="200" y="10" width="22" height="4" rx="1.5" fill="#3d4e5c" transform="rotate(-24 200 10)"/>
+        <rect x="200" y="112" width="22" height="4" rx="1.5" fill="#3d4e5c" transform="rotate(24 200 118)"/>
+        <!-- refuel probe -->
+        <path stroke="#8fa7b8" stroke-width="2.4" fill="none" stroke-linecap="round" d="M282,52 C292,49 300,47 306,46"/>
+        <!-- intake shading -->
+        <path fill="#33404c" opacity="0.75" d="M232,58 L280,56 L288,64 L280,72 L232,70 Z"/>
+        <!-- canopy -->
+        <path fill="url(#canopyGrad)" d="M192,35 C208,27 230,27 244,35 C234,43 210,46 195,44 C192,42 191,38 192,35 Z"/>
+        <path stroke="#dff3fb" stroke-width="1.1" opacity="0.55" fill="none" d="M197,36 C210,31 226,31 237,36"/>
+        <path stroke="#0e1a22" stroke-width="1.4" fill="none" d="M192,35 C208,27 230,27 244,35 C234,43 210,46 195,44 C192,42 191,38 192,35 Z"/>
+        <!-- nose cone (dark radome) -->
+        <path fill="#2b333c" d="M262,44 C276,45 288,50 297,58 C300,60 300,62 300,63 C300,64 300,66 297,68 C288,74 276,79 262,80 C270,68 270,56 262,44 Z"/>
+        <!-- fuselage stripe -->
+        <path fill="var(--accent)" opacity="0.9" d="M64,60 L250,56 L250,59 L64,63 Z"/>
+        <!-- nozzles -->
+        <ellipse cx="17" cy="44" rx="10" ry="7" fill="#23272f"/>
+        <ellipse cx="17" cy="44" rx="5.5" ry="4" fill="#e2a544" opacity="0.85"/>
+        <ellipse cx="17" cy="84" rx="10" ry="7" fill="#23272f"/>
+        <ellipse cx="17" cy="84" rx="5.5" ry="4" fill="#e2a544" opacity="0.85"/>
+
+        <!-- landing gear (toggled by scroll) -->
+        <g id="gearGroup">
+          <line x1="255" y1="80" x2="252" y2="112" stroke="#4a5560" stroke-width="3"/>
+          <circle cx="251" cy="116" r="8" fill="#161a1f"/>
+          <circle cx="251" cy="116" r="3" fill="#3d4750"/>
+          <line x1="118" y1="82" x2="112" y2="118" stroke="#4a5560" stroke-width="3"/>
+          <circle cx="111" cy="122" r="9" fill="#161a1f"/>
+          <circle cx="111" cy="122" r="3.4" fill="#3d4750"/>
+          <line x1="178" y1="86" x2="182" y2="118" stroke="#4a5560" stroke-width="3"/>
+          <circle cx="183" cy="122" r="9" fill="#161a1f"/>
+          <circle cx="183" cy="122" r="3.4" fill="#3d4750"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark">Raj<span>.</span>Dwivedi</div>
+    <ul class="nav-links">
+      <li><a href="#about">Notes</a></li>
+      <li><a href="#skills">Stack</a></li>
+      <li><a href="#experience">Log</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Portfolio Survey — 2026 Edition</div>
+        <h1>Raj Dwivedi<br><em>builds ML systems</em><br>end to end.</h1>
+        <p class="hero-role">Computer Science (AI/ML) undergraduate at SRM Institute of Science and Technology, Chennai — training and shipping deep learning models, and the full-stack platforms that put them in front of people.</p>
+        <p class="hero-desc">Comfortable working beyond hosted APIs: data pipelines, feature engineering, model evaluation, and the Spring Boot / FastAPI / React layers that carry it to production on AWS and Azure.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="mailto:rajiaf202704@gmail.com">Email Raj</a>
+          <a class="btn ghost" href="#projects">View the work ↓</a>
+        </div>
+        <div class="readouts">
+          <div class="readout"><div class="num">8.88</div><div class="lbl">CGPA / 10</div></div>
+          <div class="readout"><div class="num">330+</div><div class="lbl">DSA problems solved</div></div>
+          <div class="readout"><div class="num">3</div><div class="lbl">Shipped ML projects</div></div>
+          <div class="readout"><div class="num">2027</div><div class="lbl">Graduating</div></div>
+        </div>
+      </div>
+      <div class="id-card">
+        <div class="id-frame">
+          <img class="id-photo" src="assets/raj.jpg" alt="Raj Dwivedi">
+          <div class="id-caption">
+            <div><div class="name">RAJ DWIVEDI</div>CSE — AI/ML</div>
+            <div style="text-align:right">SRM IST<br>RAMAPURAM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section reveal" id="about">
+    <div class="section-head">
+      <h2>Field <em>notes</em></h2>
+      <div class="section-tag">01 — Summary</div>
+    </div>
+    <div class="about-body">
+      <div>
+        <p>Raj trains and evaluates deep learning models with PyTorch and TensorFlow — CNN-based computer vision systems and NLP classification pipelines built from raw data through to evaluation, not just wired to a hosted API.</p>
+        <p>Alongside the modeling work sits full-stack experience — Spring Boot, FastAPI, React — and cloud infrastructure on AWS and Azure, used to carry ML-powered applications into production rather than leaving them in a notebook.</p>
+      </div>
+      <div class="field-list">
+        <div class="field-row"><span>Institution</span><span>SRM Institute of Science and Technology, Ramapuram, Chennai</span></div>
+        <div class="field-row"><span>Programme</span><span>B.Tech, Computer Science (AI/ML)</span></div>
+        <div class="field-row"><span>Duration</span><span>2023 — 2027</span></div>
+        <div class="field-row"><span>CGPA</span><span>8.88</span></div>
+        <div class="field-row"><span>Languages spoken</span><span>English, Hindi</span></div>
+        <div class="field-row"><span>Based in</span><span>Chennai, India</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section reveal" id="skills">
+    <div class="section-head">
+      <h2>The <em>stack</em></h2>
+      <div class="section-tag">02 — Technical skills</div>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <div class="sk-head"><span class="sk-ring"></span><h3>Languages</h3></div>
+        <div class="chip-row">
+          <span class="chip">Java</span><span class="chip">Python</span><span class="chip">C/C++</span><span class="chip">SQL</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head"><span class="sk-ring"></span><h3>AI/ML &amp; Deep Learning</h3></div>
+        <div class="chip-row">
+          <span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Scikit-learn</span><span class="chip">Transformer Architectures</span><span class="chip">NLP</span><span class="chip">Feature Engineering</span><span class="chip">Model Evaluation</span><span class="chip">Classification</span><span class="chip">Clustering</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head"><span class="sk-ring"></span><h3>Generative AI</h3></div>
+        <div class="chip-row">
+          <span class="chip">LLM Applications</span><span class="chip">RAG</span><span class="chip">OpenAI API</span><span class="chip">Azure OpenAI</span><span class="chip">Prompt Engineering</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head"><span class="sk-ring"></span><h3>Data &amp; Analytics</h3></div>
+        <div class="chip-row">
+          <span class="chip">Pandas</span><span class="chip">Google Earth Engine</span><span class="chip">Statistical Modelling</span><span class="chip">Hypothesis Testing</span><span class="chip">A/B Testing</span><span class="chip">EDA</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head"><span class="sk-ring"></span><h3>Web &amp; Backend</h3></div>
+        <div class="chip-row">
+          <span class="chip">Spring Boot</span><span class="chip">React.js</span><span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">FastAPI</span><span class="chip">REST APIs</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head"><span class="sk-ring"></span><h3>Databases &amp; Cloud</h3></div>
+        <div class="chip-row">
+          <span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Supabase</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Vercel</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head"><span class="sk-ring"></span><h3>Tools &amp; DevOps</h3></div>
+        <div class="chip-row">
+          <span class="chip">Git</span><span class="chip">Docker</span><span class="chip">Nginx</span><span class="chip">Linux</span><span class="chip">Postman</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head"><span class="sk-ring"></span><h3>Core CS</h3></div>
+        <div class="chip-row">
+          <span class="chip">DSA</span><span class="chip">OOP</span><span class="chip">DBMS</span><span class="chip">Operating Systems</span><span class="chip">Computer Networks</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section reveal" id="experience">
+    <div class="section-head">
+      <h2>Survey <em>log</em></h2>
+      <div class="section-tag">03 — Experience</div>
+    </div>
+    <div class="log">
+      <div class="log-entry">
+        <div class="log-date">NOV 2025 — MAR 2026</div>
+        <div class="log-role">
+          <h3>AI Intern</h3>
+          <div class="log-org">INFOSYS SPRINGBOARD · REMOTE</div>
+          <ul class="log-bullets">
+            <li>Built Python-based data pipelines and SQL validation checks, improving data reliability and reducing preprocessing errors by ~20%.</li>
+            <li>Developed backend automation scripts for data processing, validation, and reporting workflows, reducing manual effort and improving turnaround time.</li>
+            <li>Collaborated on building modular, maintainable Python code following software engineering best practices.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="log-entry">
+        <div class="log-date">APR 2025 — MAY 2025</div>
+        <div class="log-role">
+          <h3>AI Intern</h3>
+          <div class="log-org">EDUNET FOUNDATION · REMOTE</div>
+          <ul class="log-bullets">
+            <li>Developed end-to-end Python workflows for data collection, preprocessing, model training, and evaluation.</li>
+            <li>Built reusable modules for feature engineering, model training, and performance evaluation, improving code maintainability and experiment reproducibility.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section reveal" id="projects">
+    <div class="section-head">
+      <h2>Selected <em>work</em></h2>
+      <div class="section-tag">04 — Projects</div>
+    </div>
+
+    <div class="project-feature">
+      <svg class="contour-mini" viewBox="0 0 320 320" aria-hidden="true">
+        <path d="M -20,60 C 40,40 80,90 140,70 C 200,50 240,90 320,70" fill="none" stroke="var(--water)" stroke-width="1"/>
+        <path d="M -20,100 C 40,80 80,130 140,110 C 200,90 240,130 320,110" fill="none" stroke="var(--water)" stroke-width="1"/>
+        <path d="M -20,140 C 40,120 80,170 140,150 C 200,130 240,170 320,150" fill="none" stroke="var(--water)" stroke-width="1"/>
+        <path d="M -20,180 C 40,160 80,210 140,190 C 200,170 240,210 320,190" fill="none" stroke="var(--water)" stroke-width="1"/>
+      </svg>
+      <div class="proj-eyebrow">Flagship — Jan 2026</div>
+      <h3>HydroGuard.ai — AI-Powered Urban Flood Resilience Platform</h3>
+      <p>A scalable full-stack geospatial platform built on FastAPI and PostGIS for real-time flood-risk analysis. REST APIs process geospatial datasets to drive flood-risk predictions and interactive 3D visualization at sub-50ms latency.</p>
+      <div class="tech-row">
+        <span class="tech-tag">Next.js</span><span class="tech-tag">React</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Deck.gl</span><span class="tech-tag">Mapbox GL JS</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Google Earth Engine</span><span class="tech-tag">Azure</span><span class="tech-tag">Scikit-learn</span><span class="tech-tag">PostGIS</span>
+      </div>
+    </div>
+
+    <div class="project-row">
+      <div class="project-card">
+        <div class="proj-eyebrow">Jan 2026</div>
+        <h3>Deepfake Image Detection</h3>
+        <p>A CNN-based image classification system built with TensorFlow and OpenCV, including a full preprocessing and feature-extraction pipeline for robustness.</p>
+        <div class="metric-badge"><span class="dot"></span>92% validation accuracy</div>
+        <div class="tech-row small"><span class="tech-tag">Python</span><span class="tech-tag">TensorFlow/Keras</span><span class="tech-tag">OpenCV</span><span class="tech-tag">Scikit-learn</span></div>
+      </div>
+      <div class="project-card">
+        <div class="proj-eyebrow">Sept 2025</div>
+        <h3>AI-Generated Text Detection</h3>
+        <p>An NLP-based text classification pipeline, tuned with Scikit-learn for prediction accuracy and maintainability across the workflow.</p>
+        <div class="metric-badge"><span class="dot"></span>89% F1-score</div>
+        <div class="tech-row small"><span class="tech-tag">Python</span><span class="tech-tag">Pandas</span><span class="tech-tag">NumPy</span><span class="tech-tag">Scikit-learn</span><span class="tech-tag">NLP</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section class="section reveal" id="credentials">
+    <div class="section-head">
+      <h2>Credentials &amp; <em>marks</em></h2>
+      <div class="section-tag">05 — Certifications &amp; achievements</div>
+    </div>
+    <div class="split">
+      <div>
+        <h3 style="font-size:16px; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-faint); margin-bottom:6px; font-weight:500;">Certifications</h3>
+        <ul class="cert-list">
+          <li><span>Java Programming</span><span>Udemy</span></li>
+          <li><span>Database Management System</span><span>NPTEL — IIT Kharagpur</span></li>
+          <li><span>MongoDB Basics</span><span>MongoDB University</span></li>
+          <li><span>Machine Learning Specialization</span><span>DeepLearning.AI</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:16px; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-faint); margin-bottom:6px; font-weight:500;">Achievements</h3>
+        <div class="ach-item">
+          <div class="ach-num">330+</div>
+          <div class="ach-text">Data Structures &amp; Algorithms problems solved on LeetCode.</div>
+        </div>
+        <div class="ach-item">
+          <div class="ach-num">×2</div>
+          <div class="ach-text">Appeared for the SSB (Services Selection Board) interview on two occasions.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact reveal" id="contact">
+    <div class="eyebrow" style="justify-content:center;">06 — Get in touch</div>
+    <h2>Let's build <em>something</em><br>worth shipping.</h2>
+    <p>Open to AI/ML and software engineering roles and internships — reach out directly, or find the rest of the work below.</p>
+    <div class="contact-links">
+      <a class="btn primary" href="mailto:rajiaf202704@gmail.com">rajiaf202704@gmail.com</a>
+      <a class="btn ghost" href="tel:+919740010439">+91 97400 10439</a>
+      <a class="btn ghost" href="https://github.com/Raj-Dwivedi2005" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/raj-dwivedi-9935952a2/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn ghost" href="https://leetcode.com/u/rajdwivedi27/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 RAJ DWIVEDI</div>
+      <div>SRM IST · RAMAPURAM · CHENNAI</div>
+    </div>
+  </footer>
+
+</main>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
